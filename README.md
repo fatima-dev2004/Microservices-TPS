@@ -3,7 +3,7 @@
 Projet pédagogique de réservation de billets pour apprendre les microservices
 avec Java 21, Spring Boot 4 et Spring Cloud 2025.1.
 
-Dépôt : [mohcinekh1/ticketflow](https://github.com/mohcinekh1/ticketflow).
+Dépôt : [fatima-dev2004/Microservices-TPS](https://github.com/fatima-dev2004/Microservices-TPS).
 
 ## Branches et travaux pratiques
 
@@ -20,7 +20,7 @@ Les branches sont cumulatives : chaque TP conserve les fonctionnalités du préc
 Pour ouvrir un TP, après avoir sauvegardé tes modifications locales :
 
 ```powershell
-git fetch mohcine
+git fetch origin
 git switch codex/tp3-config-server
 ```
 
@@ -71,8 +71,8 @@ Prérequis : JDK 21 ; Docker Desktop pour le lancement avec conteneurs.
 Le wrapper Maven est inclus.
 
 ```powershell
-git clone https://github.com/mohcinekh1/ticketflow.git
-cd ticketflow
+git clone https://github.com/fatima-dev2004/Microservices-TPS.git
+cd Microservices-TPS
 .\mvnw.cmd -B -ntp clean verify
 ```
 
@@ -184,7 +184,7 @@ Le backend `native` est activé par défaut. Pour utiliser ton propre dépôt Gi
 
 ```powershell
 $env:CONFIG_SERVER_BACKEND = 'git'
-$env:CONFIG_GIT_URI = 'https://github.com/TON-COMPTE/ticketflow-config.git'
+$env:CONFIG_GIT_URI = 'https://github.com/TON-COMPTE/Microservices-TPS-config.git'
 $env:CONFIG_GIT_LABEL = 'main'
 .\mvnw.cmd -pl services/config-server spring-boot:run
 ```
@@ -210,6 +210,6 @@ le scaling Compose et la persistance partagée ne sont pas encore configurés.
 ## Origine du projet
 
 Base pédagogique créée par **AHAIDOUS Khadija**
-([GitHub](https://github.com/kahaidous)). Les TP de cette version sont maintenus
-dans [mohcinekh1/ticketflow](https://github.com/mohcinekh1/ticketflow).
+([GitHub](https://github.com/kahaidous)). Les TP de cette version sont maintenus par **Fatima**
+dans [fatima-dev2004/Microservices-TPS](https://github.com/fatima-dev2004/Microservices-TPS).
 Licence à définir.
