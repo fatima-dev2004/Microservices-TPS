@@ -15,7 +15,7 @@ Les branches sont cumulatives : chaque TP conserve les fonctionnalités du préc
 | `codex/tp1-customer-service` | TP1 — Premier microservice | CRUD clients, JPA/H2, validation, DTO, erreurs et tests |
 | `codex/tp2-eureka-gateway` | TP2 — Découverte et routage | Eureka, API Gateway et répartition entre instances |
 | `codex/tp3-config-server` | TP3 — Configuration centralisée | Config Server, clients Config, backend local/Git et refresh |
-| `codex/tp4-openfeign-event-booking` | TP4 — Communication entre services | Catalogue Event, Booking et appel OpenFeign via Eureka |
+| `codex/tp4-openfeign-event-booking` | TP4+TP5 — Communication et résilience | Catalogue Event, Booking, OpenFeign et Circuit Breaker Resilience4j |
 
 Pour ouvrir un TP, après avoir sauvegardé tes modifications locales :
 
@@ -35,10 +35,11 @@ Après un nouveau clone, utilise `git fetch origin` pour récupérer les branche
 | `api-gateway` | 8080 | Routes dynamiques `lb://` vers Customer, Event et Booking |
 | `customer-service` | 8081 | CRUD clients avec base H2 en mémoire et message actualisable |
 | `event-service` | 8082 | Catalogue de trois événements en mémoire ; lecture et erreur 404 |
-| `booking-service` | 8083 | Démonstration d'appel à Event Service avec OpenFeign |
+| `booking-service` | 8083 | Démonstration d'appel à Event Service avec OpenFeign et Circuit Breaker Resilience4j |
 
-Le TP4 démontre la communication entre services. Il ne crée pas encore de
-réservations et ne diminue pas le nombre de places. Le catalogue Event est fixe.
+Le TP4 démontre la communication entre services avec OpenFeign. Le TP5 ajoute la résilience
+avec Circuit Breaker pour protéger contre l'indisponibilité d'Event-Service (voir TP5-INSTRUCTIONS.md).
+Il ne crée pas encore de réservations et ne diminue pas le nombre de places. Le catalogue Event est fixe.
 Les données Customer disparaissent au redémarrage et chaque instance possède
 sa propre base H2. PostgreSQL, migrations, réservations persistantes, résilience,
 Kafka, Saga/Outbox, sécurité et observabilité restent des évolutions futures.
