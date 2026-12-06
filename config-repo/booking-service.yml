@@ -1,11 +1,37 @@
 server:
   port: 8083
 
+# OpenFeign: The client calls "event-service" by name.
+# Eureka resolves the name to an instance, and the load balancer picks one.
+# Set EVENT_SERVICE_URL to bypass Eureka (e.g., http://localhost:8082 when
+# only event-service runs locally). Empty = use the service name.
+ticketflow:
+  clients:
+    event-service:
+      url: ${EVENT_SERVICE_URL:}
+  resilience:
+    event-service:
+      sliding-window-size: 10
+      minimum-number-of-calls: 5
+      failure-rate-threshold: 50
+      wait-in-open-state: 10s
+      permitted-calls-in-half-open-state: 3
+      time-limit: 4s
+
+# Never wait forever for another service: without timeouts, one slow service
+# can freeze this service too.
 spring:
   cloud:
     openfeign:
       client:
         config:
-          event-service:
-            connectTimeout: 2000
-            readTimeout: 3000
+          default:
+            connect-timeout: 2000
+            read-timeout: 3000
+      # Resilience (step-08): the Feign client of event-service goes through a Resilience4J circuit breaker.
+      # group.enabled = ONE circuit for the whole client, not one per method.
+      # The thresholds are in ticketflow.resilience.event-service.* (see EventServiceResilienceProperties).
+      circuitbreaker:
+        enabled: true
+        group:
+          enabled: true
