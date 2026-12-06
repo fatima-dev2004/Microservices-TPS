@@ -1,7 +1,7 @@
 # TicketFlow — TP3 : configuration centralisée
 
 Projet pédagogique Java 21, Spring Boot 4 et Spring Cloud 2025.1.
-Dépôt : [mohcinekh1/ticketflow](https://github.com/mohcinekh1/ticketflow).
+Dépôt : [fatima-dev2004/Microservices-TPS](https://github.com/fatima-dev2004/Microservices-TPS).
 
 ## Branches cumulatives
 
@@ -70,7 +70,7 @@ Git contenant les mêmes fichiers YAML :
 
 ```powershell
 $env:CONFIG_SERVER_BACKEND = 'git'
-$env:CONFIG_GIT_URI = 'https://github.com/TON-COMPTE/ticketflow-config.git'
+$env:CONFIG_GIT_URI = 'https://github.com/TON-COMPTE/Microservices-TPS-config.git'
 $env:CONFIG_GIT_LABEL = 'main'
 .\mvnw.cmd -pl services/config-server spring-boot:run
 ```
@@ -89,5 +89,5 @@ Actuator n'est pas authentifié. Ne publie pas de secrets dans les fichiers YAML
 ## Origine
 
 Base pédagogique créée par **AHAIDOUS Khadija**
-([GitHub](https://github.com/kahaidous)). Adaptations dans le dépôt de Mohcine.
+([GitHub](https://github.com/kahaidous)). Adaptations et maintenance par **Fatima**.
 Licence à définir.
